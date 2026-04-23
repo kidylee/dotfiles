@@ -1,0 +1,9 @@
+# 忽略所有文件
+*
+
+
+# 放行 .el 文件
+!*.el
+
+# 放行 .gitignore 自身
+!.gitignore
