@@ -1,6 +1,6 @@
+(load-file "~/.config/emacs/package-init.el")
 (load-file "~/.config/emacs/modern-emacs.el")
 (load-file "~/.config/emacs/emacs-features.el")
-(load-file "~/.config/emacs/package-init.el")
 (load-file "~/.config/emacs/appearance.el")
 (load-file "~/.config/emacs/experience-enhance.el")
 (load-file "~/.config/emacs/tools.el")

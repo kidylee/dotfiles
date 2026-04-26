@@ -2,6 +2,7 @@
  目前 dotfiles 文件只支持在 macOS 中使用,不支持远程,不支持其他系统,为的是能快速使用.
 
  
+ 
 ** 使用方法
 #+begin_src shell
   git clone https://github.com/kidylee/dotfiles ~/

@@ -28,14 +28,13 @@
 (setq auto-save-visited-interval 10)
 (auto-save-visited-mode 1)
 
+(setq make-backup-files nil)
 
 ;; clean up files, emacs save file
-(use-package no-littering)
-
-;; no-littering doesn't set this by default so we must place
-;; auto save files in the same path as it uses for sessions
-(setq auto-save-file-name-transforms
-      `((".*" ,(no-littering-expand-var-file-name "auto-save/") t)))
+(use-package no-littering
+  :config
+  (setq auto-save-file-name-transforms
+        `((".*" ,(no-littering-expand-var-file-name "auto-save/") t))))
 
 
 ;; Display line numbers in every buffer
