@@ -13,7 +13,7 @@
 		   doom-modeline doom-themes evil-collection evil-org
 		   evil-org-mode exec-path-from-shell general lua-mode
 		   magit marginalia no-littering orderless org-bullets
-		   popper rainbow-delimiters vertico
+		   org-roam popper rainbow-delimiters vertico
 		   visual-fill-column vterm)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.

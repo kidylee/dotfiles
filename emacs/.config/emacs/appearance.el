@@ -1,6 +1,14 @@
+
+(scroll-bar-mode -1)        ; Disable visible scrollbar
+(tool-bar-mode -1)          ; Disable the toolbar
+(tooltip-mode -1)           ; Disable tooltips
+; (set-fringe-mode 10)        ; Give some breathing room
+(menu-bar-mode -1)            ; Disable the menu bar
+
 (set-face-attribute 'default nil :font "IBM Plex Mono" :weight 'medium :height 180)
 
 ;; 设置中文字体（优先级更高）
+;; 需要先安装字体 brew install --cask font-lxgw-wenkai
 (dolist (charset '(han cjk-misc bopomofo))
   (set-fontset-font t charset
                     (font-spec :family "LXGW WenKai")))
@@ -76,4 +84,3 @@ If FRAME is omitted or nil, use currently selected frame."
 (set-frame-size (selected-frame) 1320 860 t)
 
 (my/frame-recenter)
-

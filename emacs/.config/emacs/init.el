@@ -3,5 +3,5 @@
 (load-file "~/.config/emacs/package-init.el")
 (load-file "~/.config/emacs/appearance.el")
 (load-file "~/.config/emacs/experience-enhance.el")
-(load-file "~/.config/emacs/keybindings.el")
 (load-file "~/.config/emacs/tools.el")
+(load-file "~/.config/emacs/org-mode.el")

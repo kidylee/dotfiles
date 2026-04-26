@@ -1,9 +1,9 @@
+;; If you are a user of modern editors (e.g., VS Code, Zed, etc.), some Emacs concepts may initially appear unnecessary or cumbersome.
+;; This file aims to reduce the cognitive overhead involved in transitioning from modern editors to Emacs, and to facilitate a smoother migration experience.
+
+;; diable startup tutorial
 (setq inhibit-startup-message t)
-(scroll-bar-mode -1)        ; Disable visible scrollbar
-(tool-bar-mode -1)          ; Disable the toolbar
-(tooltip-mode -1)           ; Disable tooltips
-(set-fringe-mode 10)        ; Give some breathing room
-(menu-bar-mode -1)            ; Disable the menu bar
+
 
 ;; Remember and restore the last cursor location of opened files
 (save-place-mode 1)
@@ -28,25 +28,26 @@
 (setq auto-save-visited-interval 10)
 (auto-save-visited-mode 1)
 
-; ;; auto-save-mode doesn't create the path automatically!
-; (make-directory (expand-file-name "tmp/auto-saves/" user-emacs-directory) t)
 
-; (setq auto-save-list-file-prefix (expand-file-name "tmp/auto-saves/sessions/" user-emacs-directory)
-;       auto-save-file-name-transforms `((".*" ,(expand-file-name "tmp/auto-saves/" user-emacs-directory) t)))
-
-; ;;Disable backup files
-; (setq make-backup-files nil)
-
-
-; (setq create-lockfiles nil)
-
-
-
-; (setq projectile-known-projects-file (expand-file-name "tmp/projectile-bookmarks.eld" user-emacs-directory)
-;       lsp-session-file (expand-file-name "tmp/.lsp-session-v1" user-emacs-directory))
-
-
-
-; (setq user-emacs-directory (expand-file-name "~/.cache/emacs"))
-
+;; clean up files, emacs save file
 (use-package no-littering)
+
+;; no-littering doesn't set this by default so we must place
+;; auto save files in the same path as it uses for sessions
+(setq auto-save-file-name-transforms
+      `((".*" ,(no-littering-expand-var-file-name "auto-save/") t)))
+
+
+;; Display line numbers in every buffer
+(global-display-line-numbers-mode 1)
+
+;; Disable line numbers for some modes
+(dolist (mode '(org-mode-hook
+                term-mode-hook
+                shell-mode-hook
+                treemacs-mode-hook
+                eshell-mode-hook))
+  (add-hook mode (lambda () (display-line-numbers-mode 0))))
+
+;; Hightlight the line for cursor
+(hl-line-mode 1)

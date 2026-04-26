@@ -1,16 +1,4 @@
-;; Display line numbers in every buffer
-(global-display-line-numbers-mode 1)
-
-;; Disable line numbers for some modes
-(dolist (mode '(org-mode-hook
-                term-mode-hook
-                shell-mode-hook
-                treemacs-mode-hook
-                eshell-mode-hook))
-  (add-hook mode (lambda () (display-line-numbers-mode 0))))
-
-;; Hightlight the line for cursor
-(hl-line-mode 1)
+;; This file documents Emacs’ unique and valuable features compared to modern editors.
 
 ;; rencent opened file mode
 (use-package recentf
